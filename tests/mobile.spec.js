@@ -14,9 +14,6 @@ let context;
 
 test.setTimeout(120000);
 
-// =====================================
-// REAL ANDROID SETUP
-// =====================================
 
 test.beforeAll(async () => {
     console.log('Searching for Android device...');
@@ -57,9 +54,7 @@ test.afterAll(async () => {
     console.log('Android connection closed');
 });
 
-// =====================================
-// HELPERS
-// =====================================
+
 
 async function runOnAndroid(site, action) {
     if (!context) {
@@ -115,9 +110,7 @@ function verifyCategoryURL(page, site, pathname) {
         .toBe('1');
 }
 
-// =====================================
-// 1. HOMEPAGE - ALL 4 SITES
-// =====================================
+
 
 for (const site of sites) {
 
@@ -151,9 +144,7 @@ for (const site of sites) {
     );
 }
 
-// =====================================
-// 2. PRODUCT SEARCH - ALL 4 SITES
-// =====================================
+
 
 for (const site of sites) {
 
@@ -218,9 +209,7 @@ for (const site of sites) {
     );
 }
 
-// =====================================
-// 3. MOBILE MENU - ALL 4 SITES
-// =====================================
+
 
 for (const site of sites) {
 
@@ -257,9 +246,6 @@ for (const site of sites) {
     );
 }
 
-// =====================================
-// 4. FRONTGATE CATEGORY
-// =====================================
 
 test(
     'Frontgate - Navigate to Category on Real Android',
@@ -291,9 +277,6 @@ test(
     }
 );
 
-// =====================================
-// DISCOVERY HELPER
-// =====================================
 
 async function inspectCategory(
     page,
@@ -331,7 +314,7 @@ async function inspectCategory(
 
     console.log(`${categoryName} clicked`);
 
-    // Wait for the actual category links, not just any link.
+   
     const expectedLink = {
         'Ballard Designs': '/furniture/?index=1',
         'Garnet Hill': '/bedding-home/bedding/?index=1',
@@ -370,9 +353,7 @@ async function inspectCategory(
     console.log(`PASS: ${site.name} Category Inspection`);
 }
 
-// =====================================
-// 5. BALLARD CATEGORY INSPECTION
-// =====================================
+
 
 test(
     'Ballard Designs - Inspect Furniture Categories on Real Android',
@@ -393,9 +374,7 @@ test(
     }
 );
 
-// =====================================
-// 6. BALLARD CATEGORY NAVIGATION
-// =====================================
+
 
 test(
     'Ballard Designs - Navigate to Category on Real Android',
@@ -426,9 +405,6 @@ test(
     }
 );
 
-// =====================================
-// 7. GARNET HILL CATEGORY INSPECTION
-// =====================================
 
 test(
     'Garnet Hill - Inspect Bedding & Home Categories on Real Android',
@@ -449,9 +425,7 @@ test(
     }
 );
 
-// =====================================
-// 8. GARNET HILL CATEGORY NAVIGATION
-// =====================================
+
 
 test(
     'Garnet Hill - Navigate to Category on Real Android',
@@ -535,9 +509,7 @@ expect(finalURL.searchParams.get('index'))
     }
 );
 
-// =====================================
-// 9. GRANDIN ROAD CATEGORY INSPECTION
-// =====================================
+
 
 test(
     'Grandin Road - Inspect Furniture Categories on Real Android',

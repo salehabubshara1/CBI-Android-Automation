@@ -31,10 +31,10 @@ const HomePage = require('./pages/HomePage');
 
         console.log('5. Chrome launched successfully');
 
-        // Create a new browser page
+   
         const page = await context.newPage();
 
-        // Initialize Page Object Model
+        
         const homePage = new HomePage(page);
 
      

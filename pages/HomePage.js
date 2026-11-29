@@ -7,9 +7,7 @@ class HomePage {
         this.page = page;
     }
 
-    // =====================================
-    // COMMON METHODS
-    // =====================================
+ 
 
     async open(url) {
         await this.page.goto(url, {
@@ -60,9 +58,7 @@ class HomePage {
         console.log('Screenshot saved:', fileName);
     }
 
-    // =====================================
-    // SEARCH - ALL FOUR WEBSITES
-    // =====================================
+  
 
     async searchForProduct(productName) {
 
@@ -76,7 +72,7 @@ class HomePage {
             '.header-search-form input:not([type="hidden"]):visible'
         ).first();
 
-        // Open the search panel if necessary
+       
         if (!(await searchInput.isVisible())) {
 
             const hostname = new URL(this.page.url()).hostname;
@@ -102,18 +98,17 @@ class HomePage {
             console.log('Search button clicked');
         }
 
-        // Wait for the search input
+   
         await searchInput.waitFor({
             state: 'visible',
             timeout: 20000
         });
 
-        // Enter product only ONCE
+     
         await searchInput.fill(productName);
 
         console.log('Product entered:', productName);
 
-        // Expected destination
         const isExpectedSearchURL = url => {
             const current = new URL(url);
 
@@ -125,7 +120,6 @@ class HomePage {
 
         console.log('Submitting search...');
 
-        // Submit only once and handle early navigation
         try {
 
             await searchInput.press('Enter', {
@@ -146,7 +140,7 @@ class HomePage {
             );
         }
 
-        // Verify destination URL
+      
         await this.page.waitForURL(
             isExpectedSearchURL,
             {
@@ -158,9 +152,7 @@ class HomePage {
         console.log('Search URL:', this.page.url());
     }
 
-    // =====================================
-    // MOBILE MENU - ALL SITES
-    // =====================================
+    
 
     async openMobileMenu() {
 
@@ -181,7 +173,7 @@ class HomePage {
 
             } else {
 
-                // Garnet Hill header hydration
+                
                 if (isGarnet) {
 
                     console.log(
@@ -228,7 +220,7 @@ class HomePage {
 
                 console.log('Menu button found');
 
-                // Grandin Road sometimes has unstable header
+               
                 if (isGrandin) {
 
                     console.log(
@@ -356,9 +348,7 @@ class HomePage {
         }
     }
 
-    // =====================================
-    // BALLARD MENU
-    // =====================================
+   
 
     async openBallardMenu() {
 
@@ -410,9 +400,7 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // WAIT FOR NAVIGATION
-    // =====================================
+  
 
     async waitForVisibleNavigation() {
 
@@ -442,9 +430,7 @@ class HomePage {
         console.log('Navigation content visible');
     }
 
-    // =====================================
-    // NAVIGATION DEBUG
-    // =====================================
+  
 
     async logNavigationDebug() {
 
@@ -500,9 +486,6 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // FRONTGATE CATEGORY
-    // =====================================
 
     async selectMobileCategory(categoryName) {
 
@@ -605,9 +588,7 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // BALLARD CATEGORY
-    // =====================================
+
 
     async selectBallardFurnitureCategory() {
 
@@ -654,9 +635,6 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // GARNET HILL CATEGORY
-    // =====================================
 
     async selectGarnetBeddingCategory() {
 
@@ -673,7 +651,7 @@ class HomePage {
             timeout: 15000
         });
 
-        // Click submenu arrow, not the category link
+        
         const beddingHomeTile = menu.locator(
             '.c-list-tile__primary[aria-label="Bedding & Home"]'
         ).first();
@@ -783,9 +761,6 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // GRANDIN ROAD CATEGORY
-    // =====================================
 
     async selectGrandinFurnitureCategory() {
 
@@ -835,9 +810,6 @@ class HomePage {
         );
     }
 
-    // =====================================
-    // COMMON CATEGORY URL VERIFICATION
-    // =====================================
 
     async waitForCategoryURL(hostname, pathname) {
 
